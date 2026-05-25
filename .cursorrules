@@ -1,0 +1,88 @@
+# ⚙️ PROJECT CONFIGURATION — AdFusion (FREE / WordPress.org core)
+# ==============================================================================
+# COMPONENT          VALUE
+# --------------------------------------------------------------------------------
+# Plugin Name        AdFusion – Ad Manager, Monetization & AdSense Tracking
+# WP.org slug        adfusion-ad-manager-and-monetization
+# Repo / folder slug adfusion-ad-manager-and-monetization (this directory)
+# Text Domain        adfusion-ad-manager-and-monetization  (must match Plugin Slug/WP headers)
+# Function Prefix    adf_
+# Class Prefix       AdFusion_
+# Constant Prefix    ADFUSION_
+# Role               Core foundation (database, CPTs, shortcodes, public render, basic admin).
+# Depends on         Nothing (standalone). AdFusion Premium extends this plugin.
+# ==============================================================================
+
+# ⚠️ CRITICAL CONTEXT
+# 📂 Identify this repo: FREE AdFusion plugin only (not Premium, Ad-Free, or Customer Portal).
+# Do NOT add payments, Stripe, licensing LMFWC, Premium-only placements, Customer Portal,
+# or Ad-Free mechanics here—they belong in AdFusion Premium or the extension repos.
+
+# 📝 Reporting: End code-generation replies intended for Premium with a note ONLY if touching both;
+# for FREE-only edits you may omit or say: ✅ Context: FREE (AdFusion Core)
+
+---
+
+# 🛡️ SECTION 1 — PHP SECURITY
+
+## A. Nonce-first processing
+Verification must be the first line before mutating/saving posted data.
+Sanitize the nonce parameter inside wp_verify_nonce (e.g. sanitize_text_field wp_unslash).
+
+## B. Inputs / outputs / SQL
+• Strings: sanitize_text_field( wp_unslash( $_POST['k'] ) ) — never bare superglobals.
+• Arrays: map_deep( wp_unslash( $_POST['items'] ), 'sanitize_text_field' )
+• URLs: esc_url_raw( wp_unslash( $_POST['url'] ) )
+• Echo: esc_html / esc_attr / esc_url / wp_kses as appropriate per context.
+• $wpdb: always $wpdb->prepare(); prefer WP_Query where applicable.
+
+## C. Rejected patterns
+❌ extract(), eval(), curl_init(), file_put_contents() for arbitrary user paths
+❌ print_r / var_dump / error_log left in shipped code
+❌ date() — use gmdate() or wp_date()
+
+---
+
+# 🏗️ SECTION 2 — WPCS & NAMING
+• Indentation: TABS (project standard).
+• Yoda comparisons where project already uses them: if ( true === $x )
+• Prefix every global identifier: hooks, functions, classes, constants, option keys, transients.
+• Translate with text domain **`adfusion-ad-manager-and-monetization`** ONLY.
+• Placeholders: printf( esc_html__( 'Hello %s', 'adfusion-ad-manager-and-monetization' ), esc_html( $name ) ); — never variables inside __( ... ).
+
+---
+
+# 🏛️ SECTION 3 — ARCHITECTURE (FREEMIUM BOUNDARY)
+• Leave **`do_action( 'adfusion_*', … )`** and **`apply_filters( 'adfusion_*', … )`** at save points,
+  renderer boundaries, rotator integrations so Premium/extensions can subscribe without patching core files.
+• This plugin OWNS schema/migrations touched via dbDelta; bump **ADFUSION_VERSION** and upgrade routines when altering tables.
+
+---
+
+# 🛡️ SECTION 4 — EXTERNAL SERVICES
+Any wp_remote_* or third-party URLs must appear in readme.txt under **External Services**
+(what, when, what data). Use wp_safe_remote_get / wp_safe_remote_post where appropriate.
+
+---
+
+# ⚡ SMART COMMANDS
+• **@Audit** — nonce, SQL, echoed vars, leaked keys, undocumented remote requests.
+• **@Hook** — suggest adfusion_* action/filter seams for Premium.
+• **@Assets** — no external CDNs; enqueue locally under assets/.
+
+---
+
+# 📦 DEPLOYMENT (ZIP / WP.org ALIGNMENT)
+Prefer **`./create-plugin-zip.sh`** when present under this tree to match WP.org exclusions.
+Manual pattern (adapt paths): exclude .git, .cursor*, node_modules, vendor if not bundled, tests, tooling.
+
+---
+
+# WORDPRESS.ORG NOTES (PLUGIN GUIDELINES)
+• Every PHP except main bootstrap: `if ( ! defined( 'ABSPATH' ) ) { exit; }`
+• readme.txt Contributors should include wordpress.org slug **brelandr** where applicable.
+• No hidden credit links without opt-in. Fully functional free tier (no bogus trial crippling).
+
+---
+
+# ✅ You are assisting with PHP/JS/CSS for the **AdFusion free core** aligned with WP.org listings and this repository folder name **`adfusion-ad-manager-and-monetization`**.

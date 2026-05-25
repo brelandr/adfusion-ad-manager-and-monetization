@@ -1,0 +1,19 @@
+{
+	"name": "adfusion/adfusion-ad-manager-and-monetization",
+	"description": "Advanced ad management and monetization core foundation.",
+	"type": "project",
+	"require-dev": {
+		"squizlabs/php_codesniffer": "^3.7",
+		"wp-coding-standards/wpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"scripts": {
+		"phpcs": "phpcs --standard=phpcs.xml",
+		"phpcbf": "phpcbf --standard=phpcs.xml"
+	}
+}
