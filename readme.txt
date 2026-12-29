@@ -2,10 +2,10 @@
 
 Contributors: brelandr
 Tags: ads, monetization, adsense, banner ads, ad tracking
-Requires at least: 6.2
-Tested up to: 7.0
+Requires at least: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -129,6 +129,18 @@ If you **own a native Android or iOS app** that loads your WordPress site in a *
 
 == Changelog ==
 
+= 1.2.6 =
+* Fix: Image ad links include an accessible aria-label (falls back to “Advertisement” when the ad title is empty).
+
+= 1.2.5 =
+* Requires WordPress 6.9+ for Abilities API (`wp_register_ability_category`); tested up to WordPress 7.2.
+
+= 1.2.4 =
+* Add: Duplicate ad from the All Ads row actions or the ad edit screen (copies settings, meta, and ad groups as a new draft; stats and share tokens are not copied).
+
+= 1.2.3 =
+* Fix: Do not load the media library on the Ads list admin screen; media scripts run only on Edit Ad and Add New.
+
 = 1.2.2 =
 * **Rotation dedupe (same pageload)** – When the same creative belongs to multiple ad groups, weighted rotation skips ads already surfaced earlier in that HTML response (Premium placements + `[adfusion group="…"]`). Filter `adfusion_deduplicate_ads_same_request` returns `false` to restore legacy duplicate behavior.
 * **AJAX/REST rotator** – Cached-page slots that load via `adfusion/v1/fetch` now receive `exclude_ad_ids` (serialized fetches `adf-rotator.js`) plus `initialExcludeAdIds` from server-rendered ads (e.g. sticky footer picked before rotator JSON in the footer) so leaderboard + sticky do not duplicate the same ID.
@@ -157,6 +169,12 @@ If you **own a native Android or iOS app** that loads your WordPress site in a *
 * REST API support for ads and groups
 
 == Upgrade Notice ==
+
+= 1.2.6 =
+Accessibility: image ad links get an aria-label for screen readers.
+
+= 1.2.4 =
+Duplicate ads from Ads → All Ads (row action) or while editing an ad. The copy is saved as a draft without impression/click stats.
 
 = 1.2.2 =
 Same-request ad dedupe: ads already shown earlier on the pageload are excluded from subsequent group rotations. Disable with filter `adfusion_deduplicate_ads_same_request` if you intentionally repeat the same ID.

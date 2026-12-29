@@ -3,13 +3,13 @@
  * Plugin Name: AdFusion – Ad Manager, Monetization & AdSense Tracking
  * Plugin URI:  https://wordpress.org/plugins/adfusion-ad-manager-and-monetization/
  * Description: Advanced ad management and monetization core foundation.
- * Version:     1.2.2
+ * Version:     1.2.6
  * Author:      Randy Breland
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: adfusion-ad-manager-and-monetization
  * Domain Path: /languages
- * Requires at least: 6.2
+ * Requires at least: 6.9
  * Requires PHP:      7.4
  *
  * @package AdFusion
@@ -29,7 +29,7 @@ if ( defined( 'ADFUSION_SUPPRESS_DEPRECATED' ) && ADFUSION_SUPPRESS_DEPRECATED )
 }
 
 // Define core constants (WordPress.org slug: adfusion-ad-manager-and-monetization).
-define( 'ADFUSION_VERSION', '1.2.2' );
+define( 'ADFUSION_VERSION', '1.2.6' );
 define( 'ADFUSION_PLUGIN_SLUG', 'adfusion-ad-manager-and-monetization' );
 define( 'ADFUSION_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ADFUSION_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

@@ -61,6 +61,29 @@ function adfusion_get_allowed_ad_html_kses() {
 	$allowed['ins']['data-ad-region']             = true;
 	$allowed['ins']['data-ad-test']               = true;
 
+	if ( ! isset( $allowed['img'] ) || ! is_array( $allowed['img'] ) ) {
+		$allowed['img'] = array();
+	}
+	$allowed['img']['src']      = true;
+	$allowed['img']['alt']      = true;
+	$allowed['img']['class']    = true;
+	$allowed['img']['style']    = true;
+	$allowed['img']['loading']  = true;
+	$allowed['img']['width']    = true;
+	$allowed['img']['height']   = true;
+	$allowed['img']['data-src'] = true;
+
+	foreach ( array( 'div', 'a' ) as $tag ) {
+		if ( ! isset( $allowed[ $tag ] ) || ! is_array( $allowed[ $tag ] ) ) {
+			$allowed[ $tag ] = array();
+		}
+		$allowed[ $tag ]['data-ad-id']          = true;
+		$allowed[ $tag ]['data-adf-stat-token'] = true;
+		$allowed[ $tag ]['data-ab-variant']     = true;
+		$allowed[ $tag ]['data-primary-id']     = true;
+		$allowed[ $tag ]['data-ad-master-id']   = true;
+	}
+
 	/**
 	 * Filter allowed HTML tags/attributes for ad output (wp_kses).
 	 *

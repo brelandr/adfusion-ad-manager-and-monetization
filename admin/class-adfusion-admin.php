@@ -43,6 +43,9 @@ class AdFusion_Admin {
 		require_once ADFUSION_PLUGIN_DIR . 'admin/class-adfusion-bulk-tools.php';
 		$this->bulk_tools = new AdFusion_Bulk_Tools();
 
+		require_once ADFUSION_PLUGIN_DIR . 'admin/class-adfusion-ad-duplicator.php';
+		new AdFusion_Ad_Duplicator();
+
 		add_action( 'admin_post_adfusion_save_group_dimensions', array( $this, 'handle_save_group_dimensions' ) );
 	}
 
@@ -53,12 +56,15 @@ class AdFusion_Admin {
 	const META_MAX_HEIGHT_UNIT  = '_adf_max_height_unit';
 
 	/**
-	 * Enqueue media library and admin scripts on the Ad edit screen.
+	 * Enqueue media library and admin scripts on Ad edit and Add New screens only.
 	 *
-	 * @param string $hook_suffix The current admin page. Unused but required by the hook.
+	 * @param string $hook_suffix The current admin page hook suffix.
 	 * @return void
 	 */
-	public function enqueue_ad_edit_scripts( $hook_suffix ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found
+	public function enqueue_ad_edit_scripts( $hook_suffix ) {
+		if ( 'post.php' !== $hook_suffix && 'post-new.php' !== $hook_suffix ) {
+			return;
+		}
 		$screen = get_current_screen();
 		if ( ! $screen || 'adfusion_ad' !== $screen->post_type ) {
 			return;

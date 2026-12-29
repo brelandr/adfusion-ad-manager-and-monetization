@@ -287,11 +287,20 @@ class AdFusion_Public {
 				$ad_type = 'image';
 			}
 
+			/**
+			 * Filter destination URL before ad markup is built.
+			 *
+			 * @param string $destination_url Stored destination URL.
+			 * @param int    $post_id         Ad post ID.
+			 * @param string $ab_variant      A/B variant slug.
+			 */
+			$destination_url = apply_filters( 'adfusion_destination_url_for_placement', $destination_url, $post_id, $ab_variant );
+
 			// 3. Render based on ad type.
 			$output = '';
 			switch ( $ad_type ) {
 				case 'image':
-					if ( class_exists( 'AdFusion_Premium_Ad_Selection' ) && AdFusion_Premium_Ad_Selection::is_ab_active( $post_id ) ) {
+					if ( class_exists( 'AdFusion_Premium_Ad_Selection' ) ) {
 						$image_url = AdFusion_Premium_Ad_Selection::get_image_url_for_placement( $post_id, $ab_variant );
 					} else {
 						$image_url    = get_post_meta( $post_id, '_adf_ad_image', true );
@@ -311,11 +320,14 @@ class AdFusion_Public {
 							$dims      = AdFusion_Premium_Group_Dimensions::get_max_dimensions_for_ad( $post_id );
 							$img_style = AdFusion_Premium_Group_Dimensions::get_img_style_for_max_dimensions( $dims );
 						}
-						$output = sprintf(
-							'<a href="%s" class="adf-ad-link" target="_blank" rel="noopener noreferrer"><img src="%s" alt="%s" class="adf-ad-image" style="%s" /></a>',
+						$ad_label = get_the_title( $post_id );
+						$ad_label = is_string( $ad_label ) && '' !== trim( $ad_label ) ? $ad_label : __( 'Advertisement', 'adfusion' );
+						$output   = sprintf(
+							'<a href="%s" class="adf-ad-link" target="_blank" rel="noopener noreferrer" aria-label="%s"><img src="%s" alt="%s" class="adf-ad-image" style="%s" /></a>',
 							esc_url( $dest_url ),
+							esc_attr( $ad_label ),
 							esc_url( $image_url ),
-							esc_attr( get_the_title( $post_id ) ),
+							esc_attr( $ad_label ),
 							esc_attr( $img_style )
 						);
 					}
@@ -356,10 +368,13 @@ class AdFusion_Public {
 				if ( class_exists( 'AdFusion_Premium_Ad_Selection' ) && AdFusion_Premium_Ad_Selection::is_ab_active( $post_id ) ) {
 					$ab_attr = ' data-ab-variant="' . esc_attr( $ab_variant ) . '"';
 				}
+				$stat_attr = class_exists( 'AdFusion_Premium_Analytics', false )
+					? AdFusion_Premium_Analytics::get_stat_token_attr_fragment( $post_id )
+					: '';
 				if ( $master_id > 0 ) {
-					echo '<div class="adf-ad-wrapper" data-ad-id="' . esc_attr( (string) $post_id ) . '" data-primary-id="' . esc_attr( (string) $master_id ) . '" data-ad-master-id="' . esc_attr( (string) $master_id ) . '"' . $ab_attr . '>' . wp_kses( $output, $kses ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $ab_attr is escaped attribute fragment.
+					echo '<div class="adf-ad-wrapper" data-ad-id="' . esc_attr( (string) $post_id ) . '" data-primary-id="' . esc_attr( (string) $master_id ) . '" data-ad-master-id="' . esc_attr( (string) $master_id ) . '"' . $ab_attr . $stat_attr . '>' . wp_kses( $output, $kses ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $ab_attr is escaped attribute fragment.
 				} else {
-					echo '<div class="adf-ad-wrapper" data-ad-id="' . esc_attr( (string) $post_id ) . '"' . $ab_attr . '>' . wp_kses( $output, $kses ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $ab_attr is escaped attribute fragment.
+					echo '<div class="adf-ad-wrapper" data-ad-id="' . esc_attr( (string) $post_id ) . '"' . $ab_attr . $stat_attr . '>' . wp_kses( $output, $kses ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $ab_attr is escaped attribute fragment.
 				}
 			}
 		}
